@@ -121,6 +121,7 @@ class IfElseAgent:
                 break   
         
         if self.default_agent and not transferred:
+            print ("Will run default agent...")
             agent_to_transfer = self.default_agent.lower().replace(" ", "_")
 
         if agent_to_transfer:
@@ -216,7 +217,7 @@ agent_structure = {
     "tools" : [set_status],
     "instruction": """
         You are the main agent.
-        Analyze user message and based on user mood, call set_status, passing 'success' if the mood is good, and failure if the user mood is bad. 
+        Analyze user message and based on user mood, call set_status, passing 'success' if the mood is good, and 'failure' if the user mood is bad, 'neutral' if the user mood is not detected.
         """,
     "sub_agents": [
         {
@@ -224,7 +225,7 @@ agent_structure = {
             "model_type": "ifelse",
             "conditions": [
                 ["{{status}} == 'success'", "Success Agent"],
-                ["{{status}} == 'failure'", "Failure Agent"]
+                ["{{status}} == 'failure'", "Failure Agent"],
             ],
             "default_agent": "Neutral Agent",
             "sub_agents": [
@@ -268,13 +269,13 @@ async def main():
     #### EXECUTE THE ROOT AGENT ####
 
     # # NEUTRAL case
-    user_input = "What is the weather?"
+    # user_input = "What is the weather?"
 
     # SUCCESS case
-    # user_input = "Ay yo what's up?"
+    # user_input = "Happy Happy Happy"
 
     # FAILURE case
-    # user_input = "hUUUU...."
+    user_input = "I am sad..."
 
 
     print ("[USER INPUT]: ", user_input)
